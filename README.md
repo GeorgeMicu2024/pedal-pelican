@@ -14,7 +14,8 @@ One bird. One bike. No licence. A funny side-scrolling runner for phone and brow
 - Wrapped for Android and iOS with [Capacitor](https://capacitorjs.com)
 - Built with the help of AI (Claude)
 
-**Play it:** open `www/index.html` in a browser.
+**[Play it in your browser](https://georgemicu2024.github.io/pedal-pelican/)**, on a phone or a computer.
+
 **Controls:** Space or Up to jump (twice for a double jump, hold to glide), Down to duck, H to honk, P to pause.
 
 ## Building the apps
