@@ -39,7 +39,9 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--display);font-weight:400;line-hei
 #pads{position:absolute;left:calc(env(safe-area-inset-left) + 16px);right:calc(env(safe-area-inset-right) + 16px);bottom:calc(env(safe-area-inset-bottom) + 18px);display:flex;align-items:flex-end;justify-content:space-between}
 .pad{pointer-events:auto;touch-action:none;width:92px;height:92px;border-radius:50%;background:rgba(255,246,227,.85);border:4px solid var(--ink);color:var(--ink);font-family:var(--display);font-size:16px;padding:0}
 .pad.on{background:var(--sun)}#honkB{width:76px;height:76px;font-size:14px;position:relative;overflow:hidden}#honkB i{position:absolute;inset:0;top:auto;height:0;background:rgba(29,27,58,.45)}
-@media (hover:hover) and (pointer:fine){#duckB,#jumpB{visibility:hidden}}
+#keys{display:none;position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px);justify-content:center;gap:22px;font:600 16px var(--body);text-shadow:0 1px 3px var(--ink),0 0 2px var(--ink)}#keys span{display:flex;align-items:center;gap:8px}kbd{font:400 16px var(--display);background:#fff;color:var(--ink);border:2px solid var(--ink);border-bottom-width:5px;border-radius:8px;padding:4px 11px;text-shadow:none}
+@media (hover:hover) and (pointer:fine){html:not([data-device=mobile]):not([data-device=tablet]) #pads{display:none}html:not([data-device=mobile]):not([data-device=tablet]) #keys.on{display:flex}}
+html[data-device=desktop] #pads{display:none}html[data-device=desktop] #keys.on{display:flex}
 @media (max-height:460px){.pad{width:78px;height:78px}#honkB{width:66px;height:66px}}
 </style>
 <style>
@@ -73,6 +75,7 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--display);font-weight:400;line-hei
 <div id="hud" hidden>
   <div class="row"><div id="hearts" role="img" aria-label="Hearts"></div><div id="bar"><i></i></div><div id="fishN">0</div><button id="pauseB" aria-label="Pause"><svg width="20" height="20" viewBox="0 0 20 20" fill="#fff"><rect x="3" y="2" width="5" height="16" rx="1"/><rect x="12" y="2" width="5" height="16" rx="1"/></svg></button></div>
   <div class="row" style="gap:8px;margin-top:4px"><div id="fz" aria-label="Frenzy meter"><i></i><b>Frenzy</b></div><div id="fe" aria-label="Golden feathers"></div><div id="pw"></div></div>
+  <div id="keys"><span><kbd>Space</kbd> jump, twice for a double</span><span><kbd>&#8595;</kbd> duck</span><span><kbd>H</kbd> honk</span></div>
   <div id="pads"><button class="pad" id="duckB"><svg viewBox="0 0 24 24" aria-hidden="true" ><path d="M5 8l7 7 7-7M5 15l7 6 7-6"/></svg><span>Duck</span></button><button class="pad" id="honkB"><svg viewBox="0 0 24 24" aria-hidden="true" ><path d="M4 10v5h4l7 4V6l-7 4zM18 9.500c1.300 1.600 1.300 4.400 0 6M20.500 7c2.700 3 2.700 8 0 11"/></svg><span>Honk</span><i></i></button><button class="pad" id="jumpB"><svg viewBox="0 0 24 24" aria-hidden="true" ><path d="M5 15l7-7 7 7M5 9l7-6 7 6"/></svg><span>Jump</span></button></div>
 </div>
 
@@ -84,7 +87,7 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--display);font-weight:400;line-hei
 #menu .acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:460px}
 #menu .acts .go{flex:1 1 100%;font-size:26px}
 #menu .acts .alt{flex:1 1 29%;font-size:16px;padding:13px 4px}
-@media (max-height:460px){#menu{padding-top:12px;gap:4px}#menu h1{font-size:54px}#menu .acts{max-width:none;flex-wrap:nowrap}#menu .acts .go,#menu .acts .alt{flex:0 1 auto;font-size:15px;padding:12px 13px;white-space:nowrap}}
+@media (max-height:460px),(min-width:900px){#menu{padding-top:12px;gap:4px}#menu h1{font-size:54px}#menu .acts{max-width:none;flex-wrap:nowrap}#menu .acts .go,#menu .acts .alt{flex:0 1 auto;font-size:15px;padding:12px 13px;white-space:nowrap}}
 </style>
 <div id="toast" role="status"></div>
 <section id="story" class="scr" hidden><div id="talk"><span id="who"></span><p id="line" aria-live="polite"></p><div><button id="skip">Skip</button><span>Tap to continue</span></div></div></section>
@@ -95,7 +98,7 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--display);font-weight:400;line-hei
 #menu p{background:var(--coral);border:3px solid var(--ink);border-radius:9px;padding:4px 14px;transform:rotate(-3deg);text-shadow:none;font-size:15px;margin-top:2px}
 #menu .acts .alt{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:14px;padding:9px 4px 8px}#menu .acts svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round}
 #menu .acts .go{background:linear-gradient(#ff7a6e,#ee4452);text-shadow:0 2px 0 rgba(29,27,58,.45);min-height:66px}
-@media (max-height:460px){#menu h1 span{display:inline}#menu .acts .alt{flex-direction:row;gap:6px}#menu .acts svg{width:19px;height:19px}#menu .acts .go{min-height:50px}}
+@media (max-height:460px),(min-width:900px){#menu h1 span{display:inline}#menu .acts .alt{flex-direction:row;gap:6px}#menu .acts svg{width:19px;height:19px}#menu .acts .go{min-height:50px}}
 #map .world{padding:0;overflow:hidden;border:3px solid var(--ink)}#map .world .ban{position:relative;height:112px}#map .world canvas{position:static;width:100%;height:112px;object-fit:cover}
 #map .world .ban div{position:absolute;inset:auto 0 0;padding:26px 14px 9px;background:linear-gradient(transparent,rgba(29,27,58,.82))}#map .world small{margin:2px 0 0;font-size:13px}#map .world .cnt{position:absolute;top:9px;right:9px;background:rgba(29,27,58,.78);border-radius:9px;padding:4px 9px;font-weight:600;font-size:13px;display:flex;gap:5px;align-items:center}#map .world .cnt svg{width:11px;height:16px}
 #map .lv{position:relative;padding:14px 10px 12px;gap:6px}#map .lv::before{content:"";position:absolute;left:12%;right:12%;top:41px;height:7px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.65) 0 9px,transparent 9px 17px)}
@@ -176,6 +179,7 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--display);font-weight:400;line-hei
 </section>
 
 <style>
+@media (min-width:1200px) and (min-height:680px){#hud,#card,#menu,#toast{zoom:1.45}.page>header,.page>.seg,.page .list,.page>p{zoom:1.25}}
 #card{background:rgba(29,27,58,.55)}
 #card .in{background:var(--paper);border-radius:20px;border:5px solid var(--ink);padding:20px;width:min(420px,100%);max-height:100%;overflow-y:auto;display:flex;flex-direction:column;gap:12px;text-align:center}
 #card h2{font-size:32px}#cStars{font-size:44px;line-height:1;letter-spacing:6px;color:#e6a700}
@@ -214,17 +218,17 @@ const WORLDS=[
  {n:'The Sugar Dimension',s:'Dentists speak of it in whispers',c:'#c2478f',sky:['#7a5ad6','#ff9ad0','#ffe3f1'],g:'#ffd0e6',g2:'#e79ac2',road:'#a4684a',root:220,bpm:150}];
 const LAST=49,dOf=i=>i<30?i/29:.85+(i-30)/19*.3;
 const LV=[
- ['Training Wheels','Tap to jump. You are a pelican on a bike. Let us not ask questions.'],['Crab Traffic','Crabs always have right of way. Honk to disagree.'],['Duck, You Are a Pelican','Hold Duck to go under the gulls. They will not move. They are gulls.'],['Ramp It Up','Hit the ramps. Physics has been notified.'],['Sir Pinchalot','He owns this beach. Grab chillies to file a complaint.'],
+ ['Training Wheels','Jump the crabs. You are a pelican on a bike. Let us not ask questions.'],['Crab Traffic','Crabs always have right of way. Honk to disagree.'],['Duck, You Are a Pelican','Hold Duck to go under the gulls. They will not move. They are gulls.'],['Ramp It Up','Hit the ramps. Physics has been notified.'],['Sir Pinchalot','He owns this beach. Grab chillies to file a complaint.'],
  ['Mind the Gap','The council ran out of pier. Jump the holes.'],['Roll Out the Barrel','Someone upstairs keeps losing barrels.'],['Crate Expectations','Big stacks need a double jump. Tap twice.'],['Pier Pressure','All your friends are jumping. You should too.'],['Captain Chips','He stole your chips. This is personal.'],
  ['Rush Hour','Average speed of this road: angry.'],['Bin Day','Every bin in town is out, and one of them is looking at you.'],['Coo Coo Commute','The pigeons have unionised.'],['Scooter Menace','Nobody is riding them. That is the worst part.'],['Officer Coo','You are cycling without a licence, sir.'],
  ['Snow Problem','Webbed feet, zero grip, full confidence.'],['Slippery When Pelican','The penguins are judging your technique.'],['Avalanche of Compliments','You look great. Also: avalanche.'],['Thin Ice, Thick Thighs','That is all pedal muscle.'],['Big Brian','Brian is a yeti. Brian wants the bike.'],
- ['Grave Mistake','Rest in pieces, front wheel.'],['Bat Attitude','They hang upside down. You are the weird one here.'],['Boo-levard','The ghosts pay no road tax.'],['Unpaid Spirits','They have been working here since 1642.'],['Count Quackula','He vants to suck your inner tubes.'],
+ ['Grave Mistake','Rest in pieces, front wheel.'],['Bat Attitude','They hang upside down. You are the weird one here.'],['Boo-levard','The ghosts pay no road tax.'],['Unpaid Spirits','They have been working here since 1642.'],['Baron von Beak','He vants to suck your inner tubes.'],
  ['One Small Pedal','Low gravity. High regret.'],['Space Invoiced','The aliens would like to discuss parking.'],['Zero Gravitas','Float like a pelican, land like a fridge.'],['We Have a Pelican','Mission control has gone very quiet.'],['The Moon Goose','She has been waiting. She has always been waiting.'],
  ['Re-entry Level Job','He aimed for the beach. He got the bottom of the sea.'],['Something Smells Fishy','It is the fish. It is all fish.'],['Pufferfish Personal Space','They just want one metre. Give them one metre.'],['Sole Survivor','Mind the anchors. Someone up there is terrible at parking.'],['Auntie Ink','Eight arms. Eight handbags. Zero patience.'],
  ['Welcome to the Bungle','We have fun and pain.'],['Frog Hour','Like rush hour, but they jump first.'],['Totem Recall','That statue was not there a second ago.'],['Parrot Problem','They repeat everything. Mostly your screaming.'],['DJ Gorilla','He takes requests. He ignores them all.'],
  ['Sand in the Gears','And in the beak. And somehow in the soul.'],['Cactus Makes Perfect','Do not hug. We have checked.'],['Tumbleweed Convention','Annual meeting. Very poor attendance.'],['Mirage a Trois','One of those lakes is real. None of them are.'],['Humphrey the Spitter','A camel with range.'],
  ['Sugar Crash','Literally, in a moment.'],['Donut Panic','They roll. They have sprinkles. They have no mercy.'],['Bee Reasonable','The bees are unionised too. Same union as the pigeons.'],['Tooth Hurty','The best time to see a dentist.'],['The Moon Goose, Again','You thought she was done? She brought cake.']];
-const BOSS=['Sir Pinchalot','Captain Chips','Officer Coo','Big Brian','Count Quackula','The Moon Goose','Auntie Ink','DJ Gorilla','Humphrey the Spitter','The Moon Goose, Again'];
+const BOSS=['Sir Pinchalot','Captain Chips','Officer Coo','Big Brian','Baron von Beak','The Moon Goose','Auntie Ink','DJ Gorilla','Humphrey the Spitter','The Moon Goose, Again'];
 const TAUNT=[['Pinch me, I am winning!','Get off my sand!','Snip snip, peasant!'],['Your chips. MY chips.','Arrr, salt and vinegar!','I never wash these wings!'],['Papers, please!','That is a fine. A big fine.','I am calling my mum. She is also police.'],['BRIAN SMASH. Sorry. BRIAN BUSY.','Nice bike. Mine now.','Brian has feelings too!'],['Bleh! Bleh! Quack!','Fresh rubber! Delicious!','I have not slept since Tuesday!'],['HONK.','HOOOONK.','honk?'],['Not on my clean seabed!','I have eight hands and no time!','Wipe your webbed feet!'],['DROP THE BEAT! And the bird!','This one is called Banana!','No refunds! No requests!'],['Hoooock...','I am not cross. I am a camel.','Two humps. Zero mercy.'],['HONK, but with icing.','Let them eat cake. Not you.','I came from the MOON for this.']];
 const OUCH=['Ow, my dignity!','That was the good leg!','Tell no one!','I meant that!','Worth it!','My mum was right!','Rude!','Not the face!','Bicycle down!','I felt that in my beak!'];
 const DEAD=['Bike: fine. Pelican: less fine.','The crowd goes mild.','A brave attempt. A terrible result.','He is not crying. Pelicans leak.','Even the crabs looked away.','Have you tried not hitting things?','The bike would like a new rider.','Technically that was a trick.'];
@@ -313,15 +317,19 @@ function makeLevel(idx,diff,endless){
 const SZ={crab:[40,30],castle:[42,36],ball:[36,36],coconut:[32,32],tower:[40,104],crate:[38,38],crates:[40,112],barrel:[34,38],cone:[30,38],bin:[32,40],bins:[38,108],tyre:[36,36],scooter:[40,40],penguin:[30,38],lump:[44,30],snowball:[36,36],snowman:[42,106],grave:[34,38],pumpkin:[38,34],ghost:[34,38],tomb:[36,110],rock:[40,34],alien:[32,36],rocket:[34,112],gull:[48,28],pigeon:[42,28],owl:[42,30],bat:[46,26],ufo:[50,26],urchin:[34,32],clam:[40,28],jelly:[34,38],puffer:[42,32],coral:[42,108],anchor:[36,38],frog:[38,30],log:[42,32],parrot:[46,28],totem:[38,110],cactus:[32,38],scorp:[42,30],tumble:[36,36],vulture:[48,30],cactusT:[42,110],pot:[34,36],gumdrop:[34,34],cupcake:[36,38],bee:[42,30],donut:[36,36],lolly:[38,110]};
 function size(o){const z=SZ[o.k];o.w=z[0];o.h=z[1];if(o.c==='fly'||o.c==='wave')o.y=64}
 
+/* ---------- game portal (only active in the CrazyGames build) ---------- */
+const PORTAL=!!window.PORTAL,P={sdk:null,on:false,muted:false,call(m){try{if(this.sdk)this.sdk.game[m]()}catch(e){}},play(v){if(v===this.on)return;this.on=v;this.call(v?'gameplayStart':'gameplayStop')}};
+if(PORTAL)(async()=>{try{const k=window.CrazyGames&&window.CrazyGames.SDK;if(!k)return;await k.init();if(k.environment==='disabled')return;P.sdk=k;const set=q=>{P.muted=!!(q&&q.muteAudio)};set(k.game.settings);if(k.game.addSettingsChangeListener)k.game.addSettingsChangeListener(set);const d=k.user&&k.user.systemInfo&&k.user.systemInfo.device;if(d&&d.type)document.documentElement.dataset.device=d.type;if(P.on)P.call('gameplayStart')}catch(e){}})();
+
 /* ---------- sound ---------- */
 let AC=null,mGain,sGain,mus={on:false,step:0,next:0,w:0,boss:false};
 function audio(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();mGain=AC.createGain();sGain=AC.createGain();mGain.gain.value=.16;sGain.gain.value=.4;mGain.connect(AC.destination);sGain.connect(AC.destination)}catch(e){AC=null;return}}if(AC.state==='suspended')AC.resume().catch(()=>{})}
 function tone(f,d,type='square',v=.4,slide=0,at=0,out=sGain){if(!AC)return;const t=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f*slide),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.02)}
 const FX={jump(){tone(300,.14,'square',.22,1.9)},flap(){tone(420,.1,'triangle',.4,1.6);tone(320,.1,'triangle',.3,1.6,.06)},fish(){const c=Math.min(G.chain,10);tone(620*Math.pow(1.059,c),.09,'triangle',.4);tone(930*Math.pow(1.059,c),.1,'triangle',.25,0,.05)},hit(){tone(180,.3,'sawtooth',.5,.35);tone(90,.35,'square',.4,.5)},honk(){for(const a of[0,.17]){tone(233,.14,'sawtooth',.5,.93,a);tone(294,.14,'sawtooth',.4,.93,a)}},pw(){[523,659,784,1047].forEach((f,i)=>tone(f,.12,'square',.2,0,i*.06))},boing(){tone(150,.35,'sine',.7,3.5)},win(){[523,523,523,659,784,1047].forEach((f,i)=>tone(f,.2,'square',.25,0,i*.12))},lose(){[392,370,349,294].forEach((f,i)=>tone(f,.28,'triangle',.5,.95,i*.2))},boss(){tone(110,.6,'sawtooth',.5,.6);tone(73,.8,'square',.4,.7,.2)},feather(){[784,988,1175,1568].forEach((f,i)=>tone(f,.16,'triangle',.4,0,i*.07))},frenzy(){[392,523,659,784,1047,1319].forEach((f,i)=>tone(f,.16,'sawtooth',.22,1.02,i*.05))},rail(){tone(1400,.09,'triangle',.18,.7)},bonk(){tone(500,.12,'square',.4,.3);tone(800,.2,'triangle',.4,.4,.05)},click(){tone(520,.06,'triangle',.4)}};
-const sfx=n=>{if(S.sfx&&AC&&!G.sim)FX[n]()};
+const sfx=n=>{if(S.sfx&&AC&&!G.sim&&!P.muted)FX[n]()};
 let nBuf=null;function noise(d,v,hz,at){if(!AC)return;if(!nBuf){nBuf=AC.createBuffer(1,AC.sampleRate*.3,AC.sampleRate);const q=nBuf.getChannelData(0);for(let i=0;i<q.length;i++)q[i]=Math.random()*2-1}const t=AC.currentTime+at,b=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();b.buffer=nBuf;f.type='highpass';f.frequency.value=hz;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);b.connect(f).connect(g).connect(mGain);b.start(t);b.stop(t+d+.02)}
 function musicTick(){
- if(!AC||!mus.on||!S.mus||AC.state!=='running')return;
+ if(!AC||!mus.on||!S.mus||P.muted||AC.state!=='running')return;
  if(mus.next<AC.currentTime)mus.next=AC.currentTime+.05;
  const W=WORLDS[mus.w],minor=mus.w===4||mus.w===5||W.minor||mus.boss,sc=minor?[0,3,5,7,10,12,15]:[0,2,4,7,9,12,14],ch=minor?[0,-4,-2,-5]:[0,5,-3,7],bt=60/(W.bpm*(mus.boss?1.18:1))/4,r=rngOf(mus.w*31+7+(mus.boss?99:0));
  const mel=mus.mel&&mus.mk===mus.w+'_'+mus.boss?mus.mel:(mus.mk=mus.w+'_'+mus.boss,mus.mel=Array.from({length:32},()=>r()<.55?Math.floor(r()*7):-1));
@@ -679,7 +687,7 @@ function step(dt){
  for(const f of L.F){if(f.got)continue;let r=f.x-G.x;if(r>700)break;if(r<-150)continue;if(((G.mag>0||G.frz>0)&&Math.abs(r)<230)||(is('toucan')&&Math.abs(r)<120)){f.x-=r*dt*7;f.y+=(G.y+50-f.y)*dt*7}
   if(!G.done&&Math.abs(r)<44&&f.y>G.y-14&&f.y<top+22){f.got=1;G.fish+=G.frz>0?2:1;stat('fish');charge(.011);G.chain++;if(G.chain%8===0&&G.chain<=32)popup('Combo x'+(1+G.chain/8),G.x+20,150,'#ffc93c');G.chT=1.200;G.score+=10*Math.min(5,1+Math.floor(G.chain/8));G.gulp=Math.max(G.gulp,.14);sfx('fish');bits(f.x,f.y,3,['#ffc93c','#fff'],90)}}
  for(const z of L.Z){if(z.got||G.done||Math.abs(z.x-G.x)>46||z.y>top+22||z.y<G.y-14)continue;z.got=1;G.fm|=1<<z.i;G.score+=300;stat('feather');sfx('feather');popup('Golden feather!',G.x+20,G.y+130,'#ffd84a');bits(z.x,z.y,16,['#ffd84a','#fff3b0','#fff'],220);hud(true)}
- for(const s of G.shots){s.t+=dt/.4;if(s.t>=1&&!s.hit){s.hit=1;const b=G.boss;if(b&&b.hp>0){b.hp--;b.hurt=.5;sfx('bonk');bits(G.x+b.x,90,18,['#ffc93c','#ff5d5d','#fff'],280);G.score+=200;if(S.shk&&!reduce)G.shake=.2;G.stop=.08;if(b.hp<=0){G.slow=1;b.fall=0;b.say={s:pick(['Tell my mum...','I was on a break!','Not the sardine!','Worth it.']),t:1.500};G.fish+=25;stat('boss');popup('+25 fish',G.x+60,170,'#ffc93c');sfx('win');for(const e of L.E)if(e.c==='shot')e.gone=1}}}}
+ for(const s of G.shots){s.t+=dt/.4;if(s.t>=1&&!s.hit){s.hit=1;const b=G.boss;if(b&&b.hp>0){b.hp--;b.hurt=.5;sfx('bonk');bits(G.x+b.x,90,18,['#ffc93c','#ff5d5d','#fff'],280);G.score+=200;if(S.shk&&!reduce)G.shake=.2;G.stop=.08;if(b.hp<=0){G.slow=1;b.fall=0;b.say={s:pick(['Tell my mum...','I was on a break!','Not the sardine!','Worth it.']),t:1.500};G.fish+=25;stat('boss');if(!G.sim)P.call('happytime');popup('+25 fish',G.x+60,170,'#ffc93c');sfx('win');for(const e of L.E)if(e.c==='shot')e.gone=1}}}}
  G.shots=G.shots.filter(s=>!s.hit);
  /* progress */
  if(!cp&&!L.endless&&!L.boss&&G.x>L.len*.5&&!G.done){cp={x:G.x,fish:G.fish,fm:G.fm,fz:G.fz};popup('Checkpoint!',G.x+40,150,'#7ee081')}
@@ -700,7 +708,7 @@ function draw(){
   pelican(VW*.27,by-bob('R'),{t,ped:1,hat:S.hat,gulp:q&&q[0]==='R'?Math.abs(Math.sin(t*10))*.5:0},k);return}
  if(!L||G.mode==='menu'){const t=G.t,cam=t*170,w=Math.floor(t/14)%10;if(VH>VW)c.translate(0,-Math.min(60,GY*.08));backdrop(w,cam,t);ground(w,cam,[]);decor(w,cam,t,[]);pelican(VW/2,GY+16,{t,ped:t*5,hat:S.hat,gulp:Math.max(0,Math.sin(t*1.300)-.8)*3},VH>VW?.92:.6);return}
  const t=G.t,cam=G.x;c.save();if(G.shake>0)c.translate((Math.random()-.5)*G.shake*26,(Math.random()-.5)*G.shake*26);
- const up=Math.max(0,G.y-(GY-190));c.translate(0,up);if(up)re(-20,-up-20,VW+40,up+24,WORLDS[L.w].sky[0]);
+ const up=Math.max(0,G.y-(GY-190));c.translate(0,up);if(up)re(-20,-up-20,VW+40,up+22,SKY[L.w][0]);
  backdrop(L.w,cam,t);ground(L.w,cam,L.P);decor(L.w,cam,t,L.P);
  const by=GY+14;
  for(const q of L.RL){const a=q.a-cam+PX,b=q.b-cam+PX;if(b<-20||a>VW+20)continue;const y=by-74;for(let x=a+14;x<b;x+=70)li([x,y+4,x,by],'#7c8798',5);inked(4,()=>{li([a-12,y+14,a+4,y+3,b-4,y+3,b+12,y+14],L.w===9?'#ff7fb8':L.w===7?'#a9743f':'#dfe5ee',7)});li([a+6,y+1.500,b-6,y+1.500],'rgba(255,255,255,.7)',2)}
@@ -725,7 +733,7 @@ function draw(){
  for(const b of G.bits){c.globalAlpha=1-b.t/.9;ci(b.x-cam+PX,by-b.y,b.r,b.col)}c.globalAlpha=1;
  if(G.say)bubble(G.say.s,PX+46,by-G.y-122);
  for(const a of G.pop){c.globalAlpha=clamp((1.100-a.t)*3,0,1);text(a.s,clamp(a.x-cam+PX,90,VW-90),by-a.y-a.t*50,18,a.col)}c.globalAlpha=1;c.restore();
- if(G.title.t>0){c.globalAlpha=clamp(G.title.t*2,0,1);const y=Math.max(84,GY*.26);let z=34;c.font="34px 'Titan One',sans-serif";z=Math.min(34,34*(VW-50)/c.measureText(G.title.a).width/TS);text(G.title.a,VW/2,y,z,'#ffc93c');wrap(G.title.b,VW/2,y+32*TS,Math.min(470,VW-50),21*TS);c.globalAlpha=1}
+ if(G.title.t>0){c.globalAlpha=clamp(G.title.t*2,0,1);const y=Math.max(H<520?104:84,GY*.26);let z=34;c.font="34px 'Titan One',sans-serif";z=Math.min(34,34*(VW-50)/c.measureText(G.title.a).width/TS);text(G.title.a,VW/2,y,z,'#ffc93c');wrap(G.title.b,VW/2,y+32*TS,Math.min(470,VW-50),21*TS);c.globalAlpha=1}
  if(G.iris>0&&!reduce){const R=Math.hypot(VW,VH)*Math.pow(1-G.iris/.6,2);c.beginPath();c.rect(0,0,VW,VH);c.arc(PX,by-50,R,0,TAU,true);c.fillStyle=INK;c.fill()}
 }
 const HEART=f=>'<svg viewBox="0 0 24 24"><path d="M12 21C5 15 2 11 2 7.500A5 5 0 0 1 12 6a5 5 0 0 1 10 1.500C22 11 19 15 12 21Z" fill="'+f+'" stroke="#1d1b3a" stroke-width="2"/></svg>';
@@ -733,7 +741,7 @@ const FEA=on=>'<svg viewBox="0 0 16 24"><path d="M8 23V8M8 1C15 6 15 14 8 18 1 1
 let hudK='';
 function hud(force){
  if(G.sim)return;const m=Math.max(maxHp(),G.hp),b=G.boss,k=[G.hp,G.fish,Math.ceil(G.mag),Math.ceil(G.tur),G.ring].join();
- $('bar').firstElementChild.style.width=(b?b.hp/b.max*100:clamp(G.x/L.len*100,0,100))+'%';if(L.idx<3&&!L.endless&&!L.boss){const e=L.E.find(e=>!e.gone&&!e.fled&&e.c!=='pw'&&e.c!=='ramp'&&e.c!=='boost'&&e.x>G.x),q=e&&(e.x-G.x)/L.speed<.75,fl=e&&e.c==='fly';$('jumpB').classList.toggle('hint',!!q&&!fl);$('duckB').classList.toggle('hint',!!q&&fl)}$('fz').className=G.frz>0?'on':'';$('fz').firstElementChild.style.width=(G.frz>0?G.frz/6:G.fz)*100+'%';$('honkB').lastElementChild.style.height=G.honk/honkCd()*100+'%';
+ $('bar').firstElementChild.style.width=(b?b.hp/b.max*100:clamp(G.x/L.len*100,0,100))+'%';if(L.idx<3&&!L.endless&&!L.boss){const e=L.E.find(e=>!e.gone&&!e.fled&&e.c!=='pw'&&e.c!=='ramp'&&e.c!=='boost'&&e.x>G.x),q=e&&(e.x-G.x)/L.speed<.75,fl=e&&e.c==='fly';$('jumpB').classList.toggle('hint',!!q&&!fl);$('duckB').classList.toggle('hint',!!q&&fl)}$('keys').className=L.idx<3&&!L.endless?'on':'';$('fz').className=G.frz>0?'on':'';$('fz').firstElementChild.style.width=(G.frz>0?G.frz/6:G.fz)*100+'%';$('honkB').lastElementChild.style.height=G.honk/honkCd()*100+'%';
  if(k===hudK&&!force)return;hudK=k;$('bar').className=b?'boss':'';$('hearts').innerHTML=Array.from({length:m},(_,i)=>HEART(i<G.hp?'#ff5d5d':'rgba(29,27,58,.5)')).join('');$('hearts').setAttribute('aria-label',G.hp+' hearts');
  $('fe').innerHTML=L.endless?'':[0,1,2].map(i=>FEA(G.fm>>i&1)).join('');$('fishN').innerHTML=FISH+((G.end?G.end.fish:0)+G.fish);$('fishN').setAttribute('aria-label',G.fish+' fish');$('pw').innerHTML=[G.tur>0&&'Espresso '+Math.ceil(G.tur),G.mag>0&&'Magnet '+Math.ceil(G.mag),G.ring&&'Rubber ring'].filter(Boolean).map(s=>'<span>'+s+'</span>').join('');
  $('bar').className=b?'boss':'';
@@ -741,7 +749,7 @@ function hud(force){
 
 /* ---------- screens ---------- */
 const SCR=['menu','story','map','shop','daily','trophies','settings','card'];
-function show(id){for(const s of SCR)$(s).hidden=s!==id;if(id)$('hud').hidden=true}
+function show(id){P.play(id===null);for(const s of SCR)$(s).hidden=s!==id;if(id)$('hud').hidden=true}
 function goMenu(){G.mode='menu';L=null;mus.on=true;mus.w=0;mus.boss=false;$('mPlay').textContent=S.open>0?(S.open>LAST?'Play again':'Continue: level '+(S.open+1)):'Play';$('mEnd').style.opacity=S.open<5?.65:1;const m=dayNow();$('mDay').lastElementChild.textContent=S.gift!==today()?'Daily !':'Daily';for(const b of['jumpB','duckB'])$(b).classList.remove('hint');show('menu')}
 const starsOf=(i,d=S.diff)=>S.stars[d+'_'+i]||0;
 function goMap(){
@@ -794,17 +802,18 @@ let sw=null;cv.addEventListener('pointerdown',e=>{e.preventDefault();audio();if(
 cv.addEventListener('pointermove',e=>{if(sw&&e.clientY-sw.y>34){G.hold=false;G.duckIn=true}});
 for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{if(sw){sw=null;G.hold=G.duckIn=false}});
 document.addEventListener('contextmenu',e=>e.preventDefault());
-addEventListener('keydown',e=>{const k=e.code;if(ST&&['Space','Enter','ArrowRight'].includes(k)&&!e.repeat){e.preventDefault();audio();nextLine();return}if(G.mode==='play'){if(['Space','ArrowUp','KeyW'].includes(k)){e.preventDefault();if(!e.repeat){G.hold=true;jump()}}else if(['ArrowDown','KeyS'].includes(k)){e.preventDefault();G.duckIn=true}else if(k==='KeyH'||k==='KeyE'){if(!e.repeat)honk()}else if(k==='KeyP'||k==='Escape')pause()}else if(G.mode==='pause'&&(k==='KeyP'||k==='Escape'))resume()});
+addEventListener('keydown',e=>{const k=e.code;if(ST&&['Space','Enter','ArrowRight'].includes(k)&&!e.repeat){e.preventDefault();audio();nextLine();return}if(G.mode==='play'){if(['Space','ArrowUp','KeyW'].includes(k)){e.preventDefault();if(!e.repeat){G.hold=true;jump()}}else if(['ArrowDown','KeyS'].includes(k)){e.preventDefault();G.duckIn=true}else if(k==='KeyH'||k==='KeyE'){if(!e.repeat)honk()}else if(k==='KeyP'||k==='Escape'&&!PORTAL)pause()}else if(G.mode==='pause'&&(k==='KeyP'||k==='Escape'&&!PORTAL))resume()});
 addEventListener('keyup',e=>{if(['Space','ArrowUp','KeyW'].includes(e.code))G.hold=false;if(['ArrowDown','KeyS'].includes(e.code))G.duckIn=false});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();if(AC)AC.suspend().catch(()=>{})}else if(AC)AC.resume().catch(()=>{})});addEventListener('blur',pause);
 /* Android back button, when running as an installed app */
 try{const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(A)A.addListener('backButton',()=>{if(ST)endStory();else if(G.mode==='play')pause();else if(!$('menu').hidden)A.exitApp();else if(G.mode==='pause')resume();else goMenu()})}catch(e){}
 
 /* ---------- main loop: fixed 120 Hz steps ---------- */
+for(const n of['pointerup','touchend','click','keydown'])document.addEventListener(n,()=>{if(S.mus||S.sfx)audio()},{passive:true});
 let prev=0,acc=0;
 function frame(n){if(G.mode==='play'&&prev)pace(n-prev);const dt=Math.min(.05,(n-prev)/1000||0);prev=n;if(G.mode==='play'){acc+=dt*(G.stop>0?(G.stop-=dt,.04):G.slow>0?(G.slow-=dt,.35):1);while(acc>=1/120&&G.mode==='play'){acc-=1/120;step(1/120)}if(G.mode==='play')hud()}else if(G.mode==='menu'&&!reduce||ST){G.t+=dt;if(ST)ST.t=Math.max(0,ST.t-dt)}if(!G.sim)draw();requestAnimationFrame(frame)}
 let booted=false;
-function boot(d){if(booted)return;booted=true;if(d&&d.save)mergeSave(d.save);goMenu();requestAnimationFrame(frame)}
+function boot(d){if(booted)return;booted=true;if(d&&d.save)mergeSave(d.save);goMenu();if(PORTAL&&S.open===0&&!st('crash')&&!st('levels'))start(0);requestAnimationFrame(frame)}
 const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>({save:S}));
 try{if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data)}catch(e){boot()}
 /* never wait more than a moment for the host page */
